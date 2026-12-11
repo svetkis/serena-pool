@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Тестовый MCP-клиент для serena_pool_proxy: initialize -> tools/list -> tools/call.
+"""Тестовый MCP-клиент для serena_pool_proxy: initialize -> tools/list -> tools/call -> pool_health.
 
 Usage: pool_test_client.py <project_dir> [tool_name]
 Запускать интерпретатором с установленным httpx (тем же, что и прокси).
@@ -77,6 +77,9 @@ def main():
         content = call.get("result", {}).get("content", [])
         text = content[0]["text"][:400] if content and "text" in content[0] else str(call)[:400]
         print(json.dumps({"step": "tools/call", "tool": tool, "isError": call.get("result", {}).get("isError"), "text": text}))
+        health = c.request("tools/call", {"name": "pool_health", "arguments": {}})
+        hcontent = health.get("result", {}).get("content", [])
+        print(json.dumps({"step": "pool_health", "text": hcontent[0]["text"][:400] if hcontent else str(health)[:400]}))
     finally:
         c.close()
     print("OK")

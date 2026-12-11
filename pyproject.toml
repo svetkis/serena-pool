@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "serena-pool"
-version = "0.1.0"
+version = "0.2.0"
 description = "Project-aware pooling proxy for Serena MCP servers: stdio <-> streamable-http bridge with lazy spawn, leases and an idle-TTL reaper"
 readme = "README.md"
 license = "MIT"
@@ -20,6 +20,9 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Software Development",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
 
 [project.urls]
 Homepage = "https://github.com/svetkis/serena-pool"
